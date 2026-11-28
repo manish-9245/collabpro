@@ -18,6 +18,11 @@ const nextConfig = {
         // The consent page must never be framed (clickjacking the Allow button).
         return [
             {
+                // noindex only works if crawlers can fetch the URL, so /api/ is not disallowed in robots.
+                source: '/api/:path*',
+                headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+            },
+            {
                 source: '/oauth/:path*',
                 headers: [
                     { key: 'X-Frame-Options', value: 'DENY' },
